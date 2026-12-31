@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}My Appointments — {{ salon.NAME }}{% endblock %}
+
+{% block content %}
+<section class="sf-page-header py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+            <span class="sf-eyebrow">Your Schedule</span>
+            <h1 class="h2 sf-serif mb-0">My Appointments</h1>
+        </div>
+        <a href="{% url 'appointments:create' %}" class="btn btn-sf-primary rounded-pill px-4 align-self-start align-self-md-center">
+            <i class="bi bi-plus-lg me-1"></i>New Appointment
+        </a>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        {% if appointments %}
+            <div class="sf-panel shadow-sm overflow-hidden">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Ref</th>
+                                <th>Service</th>
+                                <th>Specialist</th>
+                                <th>Date &amp; Time</th>
+                                <th>Status</th>
+                                <th class="text-end">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for appt in appointments %}
+                                <tr>
+                                    <td class="fw-semibold">{{ appt.reference_code }}</td>
+                                    <td>
+                                        <a href="{{ appt.service.get_absolute_url }}" class="text-dark text-decoration-none fw-medium">{{ appt.service.name }}</a>
+                                        <div class="small text-muted">${{ appt.service.price|floatformat:2 }} &bull; {{ appt.service.formatted_duration }}</div>
+                                    </td>
+                                    <td>{{ appt.preferred_staff.name|default:"No preference" }}</td>
+                                    <td>
+                                        <div>{{ appt.preferred_date|date:"M d, Y" }}</div>
+                                        <div class="small text-muted">{{ appt.preferred_time|time:"g:i A" }}</div>
+                                    </td>
+                                    <td><span class="badge bg-{{ appt.status_badge_class }} rounded-pill">{{ appt.get_status_display }}</span></td>
+                                    <td class="text-end">
+                                        {% if appt.can_cancel %}
+                                            <form method="post" action="{% url 'appointments:cancel' appt.reference_code %}" class="d-inline" data-confirm="Cancel appointment {{ appt.reference_code }}?">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3">Cancel</button>
+                                            </form>
+                                        {% else %}
+                                            <span class="small text-muted">—</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        {% else %}
+            <div class="sf-empty-state text-center py-5">
+                <i class="bi bi-calendar2-week fs-2 text-sf-gold mb-2 d-block"></i>
+                <h2 class="h4 sf-serif">No appointments yet</h2>
+                <p class="text-muted small mb-3">When you submit an appointment request while signed in, it will appear here.</p>
+                <a href="{% url 'appointments:create' %}" class="btn btn-sf-primary rounded-pill px-4">Book Your First Visit</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

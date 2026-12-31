@@ -1,0 +1,265 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ salon.NAME }} — {{ salon.TAGLINE }}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="sf-hero position-relative overflow-hidden">
+    <img src="{% static 'images/hero-salon.svg' %}" alt="StudioFlow modern salon interior" class="sf-hero-bg">
+    <div class="sf-hero-overlay"></div>
+    <div class="container position-relative sf-hero-content">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <span class="sf-eyebrow sf-eyebrow-light">Welcome to {{ salon.NAME }}</span>
+                <h1 class="sf-hero-title sf-serif text-white mb-3">
+                    Elevated hair, grooming &amp; restorative care—tailored to you.
+                </h1>
+                <p class="sf-hero-lead mb-4">
+                    Step into a calm, thoughtfully designed studio where precision craft, hygienic standards, and unhurried consultations come together.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{% url 'appointments:create' %}" class="btn btn-sf-gold btn-lg rounded-pill px-4">
+                        <i class="bi bi-calendar2-check me-2"></i>Book Appointment
+                    </a>
+                    <a href="{% url 'services:list' %}" class="btn btn-outline-light btn-lg rounded-pill px-4">
+                        Explore Services
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block">
+                <div class="sf-hero-card">
+                    <span class="small text-uppercase tracking-wider text-sf-gold fw-semibold">Visit Us</span>
+                    <h2 class="h4 sf-serif text-white mt-2 mb-3">Quiet luxury, scheduled around your day</h2>
+                    <div class="sf-hero-card-row">
+                        <i class="bi bi-clock text-sf-gold"></i>
+                        <div>
+                            <div>{{ salon.HOURS_WEEKDAY }}</div>
+                            <div class="opacity-75 small">{{ salon.HOURS_WEEKEND }} &bull; {{ salon.HOURS_CLOSED }}</div>
+                        </div>
+                    </div>
+                    <div class="sf-hero-card-row">
+                        <i class="bi bi-telephone text-sf-gold"></i>
+                        <span>{{ salon.PHONE }}</span>
+                    </div>
+                    <div class="sf-hero-card-row mb-0">
+                        <i class="bi bi-geo-alt text-sf-gold"></i>
+                        <span>{{ salon.ADDRESS }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Key Salon Highlights -->
+<section class="sf-highlights-bar border-bottom">
+    <div class="container py-4">
+        <div class="row g-3 text-center text-md-start">
+            <div class="col-6 col-md-3">
+                <div class="d-flex flex-column flex-md-row align-items-center gap-2 gap-md-3">
+                    <span class="sf-icon-badge"><i class="bi bi-stars"></i></span>
+                    <div>
+                        <div class="fw-semibold small">Tailored Consultations</div>
+                        <div class="text-muted small">Built around your goals</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="d-flex flex-column flex-md-row align-items-center gap-2 gap-md-3">
+                    <span class="sf-icon-badge"><i class="bi bi-shield-check"></i></span>
+                    <div>
+                        <div class="fw-semibold small">Hygiene First</div>
+                        <div class="text-muted small">Sanitized tools every visit</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="d-flex flex-column flex-md-row align-items-center gap-2 gap-md-3">
+                    <span class="sf-icon-badge"><i class="bi bi-award"></i></span>
+                    <div>
+                        <div class="fw-semibold small">Skilled Specialists</div>
+                        <div class="text-muted small">Hair, color, barber &amp; spa</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="d-flex flex-column flex-md-row align-items-center gap-2 gap-md-3">
+                    <span class="sf-icon-badge"><i class="bi bi-calendar2-heart"></i></span>
+                    <div>
+                        <div class="fw-semibold small">Effortless Booking</div>
+                        <div class="text-muted small">Online request in minutes</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Services -->
+<section class="py-5 my-lg-3">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4 mb-lg-5">
+            <div>
+                <span class="sf-eyebrow">Signature Menu</span>
+                <h2 class="display-6 sf-serif mb-1">Featured Salon Services</h2>
+                <p class="text-muted mb-0">Thoughtfully curated services designed for healthy, lasting results.</p>
+            </div>
+            <a href="{% url 'services:list' %}" class="btn btn-outline-dark rounded-pill px-4 align-self-start align-self-md-end">
+                View All Services <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+        {% if featured_services %}
+            <div class="row g-4">
+                {% for service in featured_services %}
+                    <div class="col-md-6 col-lg-4">
+                        <article class="card sf-card h-100 border-0 shadow-sm">
+                            <div class="sf-card-img-wrap">
+                                {% if service.image %}
+                                    <img src="{{ service.image.url }}" class="card-img-top sf-card-img" alt="{{ service.name }}">
+                                {% elif service.fallback_image %}
+                                    <img src="{% static service.fallback_image %}" class="card-img-top sf-card-img" alt="{{ service.name }}">
+                                {% else %}
+                                    <img src="{% static 'images/service-hair.svg' %}" class="card-img-top sf-card-img" alt="{{ service.name }}">
+                                {% endif %}
+                                <span class="sf-category-pill">{{ service.category.name }}</span>
+                            </div>
+                            <div class="card-body d-flex flex-column p-4">
+                                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                    <h3 class="h5 sf-serif mb-0">{{ service.name }}</h3>
+                                    <span class="sf-price-tag">${{ service.price|floatformat:2 }}</span>
+                                </div>
+                                <p class="text-muted small mb-3 flex-grow-1">{{ service.short_description|truncatechars:115 }}</p>
+                                <div class="d-flex align-items-center justify-content-between text-muted small mb-3">
+                                    <span><i class="bi bi-clock me-1"></i>{{ service.formatted_duration }}</span>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <a href="{{ service.get_absolute_url }}" class="btn btn-outline-dark btn-sm rounded-pill flex-grow-1">Details</a>
+                                    <a href="{% url 'appointments:create' %}?service={{ service.slug }}" class="btn btn-sf-primary btn-sm rounded-pill flex-grow-1">Book</a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="sf-empty-state text-center py-5">
+                <i class="bi bi-scissors fs-2 text-sf-gold mb-2 d-block"></i>
+                <h3 class="h5 sf-serif">Services menu coming soon</h3>
+                <p class="text-muted small mb-3">Add salon services in the dashboard or run <code>python manage.py seed_demo</code> to populate sample offerings.</p>
+                <a href="{% url 'core:contact' %}" class="btn btn-outline-dark btn-sm rounded-pill px-4">Contact Studio</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Popular Services & Pricing Preview -->
+<section class="sf-surface-warm py-5">
+    <div class="container py-lg-2">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-5">
+                <span class="sf-eyebrow">Transparent Pricing</span>
+                <h2 class="display-6 sf-serif mb-3">Popular Services &amp; Starting Rates</h2>
+                <p class="text-muted mb-4">
+                    Clear pricing with no surprises. Final color or restorative quotes are always confirmed during your complimentary in-chair consultation.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{% url 'appointments:create' %}" class="btn btn-sf-primary rounded-pill px-4">Request Appointment</a>
+                    <a href="{% url 'services:list' %}" class="btn btn-outline-dark rounded-pill px-4">Full Price Menu</a>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="sf-price-list shadow-sm">
+                    {% for service in popular_services %}
+                        <a href="{{ service.get_absolute_url }}" class="sf-price-row text-decoration-none">
+                            <div>
+                                <div class="fw-semibold text-dark">{{ service.name }}</div>
+                                <div class="small text-muted">{{ service.category.name }} &bull; {{ service.formatted_duration }}</div>
+                            </div>
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="sf-serif fs-5 fw-semibold text-dark">${{ service.price|floatformat:2 }}</span>
+                                <i class="bi bi-arrow-right text-sf-gold"></i>
+                            </div>
+                        </a>
+                    {% empty %}
+                        <div class="p-4 text-center text-muted small">
+                            Pricing previews will appear here once active services are added.
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Meet the Team -->
+<section class="py-5 my-lg-3">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4 mb-lg-5">
+            <div>
+                <span class="sf-eyebrow">Our Artisans</span>
+                <h2 class="display-6 sf-serif mb-1">Meet the Studio Team</h2>
+                <p class="text-muted mb-0">Dedicated stylists, barbers, and wellness specialists ready to care for your look.</p>
+            </div>
+            <a href="{% url 'staff:list' %}" class="btn btn-outline-dark rounded-pill px-4 align-self-start align-self-md-end">
+                Meet All Staff <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+        {% if featured_staff %}
+            <div class="row g-4">
+                {% for member in featured_staff %}
+                    <div class="col-sm-6 col-lg-3">
+                        <article class="card sf-card sf-staff-card h-100 border-0 shadow-sm text-center">
+                            <div class="sf-staff-img-wrap">
+                                {% if member.photo %}
+                                    <img src="{{ member.photo.url }}" class="sf-staff-img" alt="{{ member.name }}">
+                                {% else %}
+                                    <img src="{% static 'images/staff-placeholder.svg' %}" class="sf-staff-img" alt="{{ member.name }}">
+                                {% endif %}
+                            </div>
+                            <div class="card-body p-4 d-flex flex-column">
+                                <h3 class="h5 sf-serif mb-1">{{ member.name }}</h3>
+                                <p class="small text-sf-gold fw-semibold mb-2">{{ member.role }}</p>
+                                <p class="text-muted small mb-3 flex-grow-1">{{ member.experience_summary|default:member.bio|truncatechars:90 }}</p>
+                                <div class="d-flex gap-2 justify-content-center">
+                                    <a href="{{ member.get_absolute_url }}" class="btn btn-outline-dark btn-sm rounded-pill px-3">Profile</a>
+                                    <a href="{% url 'appointments:create' %}?staff={{ member.slug }}" class="btn btn-sf-primary btn-sm rounded-pill px-3">Book</a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="sf-empty-state text-center py-5">
+                <i class="bi bi-people fs-2 text-sf-gold mb-2 d-block"></i>
+                <h3 class="h5 sf-serif">Team profiles coming soon</h3>
+                <p class="text-muted small mb-0">Add stylists and barbers via the StudioFlow Dashboard to showcase them here.</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Contact & Hours Banner -->
+<section class="sf-cta-band py-5">
+    <div class="container py-lg-3">
+        <div class="row g-4 align-items-center justify-content-between">
+            <div class="col-lg-7 text-center text-lg-start">
+                <span class="sf-eyebrow sf-eyebrow-light">Ready for Your Visit?</span>
+                <h2 class="display-6 sf-serif text-white mb-2">Reserve your next appointment with ease</h2>
+                <p class="mb-0 text-white-50">
+                    {{ salon.HOURS_WEEKDAY }} &bull; {{ salon.HOURS_WEEKEND }} &bull; {{ salon.PHONE }}
+                </p>
+            </div>
+            <div class="col-lg-auto text-center">
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    <a href="{% url 'appointments:create' %}" class="btn btn-sf-gold btn-lg rounded-pill px-4">Book Now</a>
+                    <a href="{% url 'core:contact' %}" class="btn btn-outline-light btn-lg rounded-pill px-4">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

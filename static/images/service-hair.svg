@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Haircuts and styling service illustration">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6efe6"/>
+      <stop offset="100%" stop-color="#e3d2bc"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <circle cx="620" cy="140" r="160" fill="#b68d5e" fill-opacity="0.14"/>
+  <circle cx="190" cy="400" r="190" fill="#1c1917" fill-opacity="0.06"/>
+  <!-- Minimalist shears emblem -->
+  <g transform="translate(400,250)" stroke="#1c1917" stroke-width="7" fill="none" stroke-linecap="round">
+    <circle cx="-68" cy="52" r="32"/>
+    <circle cx="-68" cy="-52" r="32"/>
+    <line x1="-42" y1="32" x2="115" y2="-62" stroke="#b68d5e"/>
+    <line x1="-42" y1="-32" x2="115" y2="62"/>
+    <circle cx="24" cy="0" r="8" fill="#b68d5e" stroke="none"/>
+  </g>
+  <text x="400" y="425" text-anchor="middle" font-family="Georgia, serif" font-size="22" letter-spacing="4" fill="#5c4e41">HAIRCUTS &amp; STYLING</text>
+</svg>

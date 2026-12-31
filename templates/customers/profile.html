@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile — {{ salon.NAME }}{% endblock %}
+
+{% block content %}
+<section class="sf-page-header py-4">
+    <div class="container">
+        <span class="sf-eyebrow">Member Account</span>
+        <h1 class="h2 sf-serif mb-0">My Profile &amp; Preferences</h1>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="sf-panel p-4 p-lg-5 shadow-sm">
+                    <h2 class="h4 sf-serif mb-4">Personal Details</h2>
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+                        {% endif %}
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="{{ form.first_name.id_for_label }}" class="form-label fw-medium">First Name</label>
+                                {{ form.first_name }}
+                                {% if form.first_name.errors %}<div class="invalid-feedback d-block">{{ form.first_name.errors|join:", " }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.last_name.id_for_label }}" class="form-label fw-medium">Last Name</label>
+                                {{ form.last_name }}
+                                {% if form.last_name.errors %}<div class="invalid-feedback d-block">{{ form.last_name.errors|join:", " }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.email.id_for_label }}" class="form-label fw-medium">Email</label>
+                                {{ form.email }}
+                                {% if form.email.errors %}<div class="invalid-feedback d-block">{{ form.email.errors|join:", " }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.phone.id_for_label }}" class="form-label fw-medium">Phone</label>
+                                {{ form.phone }}
+                                {% if form.phone.errors %}<div class="invalid-feedback d-block">{{ form.phone.errors|join:", " }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.date_of_birth.id_for_label }}" class="form-label fw-medium">Date of Birth</label>
+                                {{ form.date_of_birth }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.preferred_stylist.id_for_label }}" class="form-label fw-medium">Preferred Stylist</label>
+                                {{ form.preferred_stylist }}
+                            </div>
+                            <div class="col-12">
+                                <label for="{{ form.notes.id_for_label }}" class="form-label fw-medium">Styling &amp; Allergy Notes</label>
+                                {{ form.notes }}
+                            </div>
+                            <div class="col-12 pt-2">
+                                <button type="submit" class="btn btn-sf-primary rounded-pill px-4">Save Changes</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="sf-panel p-4 shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 class="h5 sf-serif mb-0">Recent Appointments</h2>
+                        <a href="{% url 'appointments:my_list' %}" class="small text-sf-gold text-decoration-none">View all</a>
+                    </div>
+                    {% if recent_appointments %}
+                        <div class="list-group list-group-flush">
+                            {% for appt in recent_appointments %}
+                                <div class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <div class="fw-medium small">{{ appt.service.name }}</div>
+                                        <div class="small text-muted">{{ appt.preferred_date|date:"M d, Y" }} &bull; {{ appt.preferred_time|time:"g:i A" }}</div>
+                                    </div>
+                                    <span class="badge bg-{{ appt.status_badge_class }} rounded-pill">{{ appt.get_status_display }}</span>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="small text-muted mb-3">No appointments booked yet.</p>
+                    {% endif %}
+                    <a href="{% url 'appointments:create' %}" class="btn btn-outline-dark btn-sm rounded-pill w-100 mt-3">Book Appointment</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

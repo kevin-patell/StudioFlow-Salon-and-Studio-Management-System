@@ -1,0 +1,72 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% load static %}
+
+{% block title %}Staff — {{ salon.NAME }} Dashboard{% endblock %}
+
+{% block dashboard_content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <span class="sf-eyebrow">Team Roster</span>
+        <h1 class="h2 sf-serif mb-0">Manage Staff Profiles</h1>
+    </div>
+    <a href="{% url 'dashboard:staff_create' %}" class="btn btn-sf-primary btn-sm rounded-pill px-4 align-self-start">
+        <i class="bi bi-plus-lg me-1"></i>Add Staff Member
+    </a>
+</div>
+
+<div class="sf-panel shadow-sm overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 small">
+            <thead class="table-light">
+                <tr>
+                    <th>Team Member</th>
+                    <th>Role</th>
+                    <th>Experience</th>
+                    <th>Specializations</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for member in staff_members %}
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                {% if member.photo %}
+                                    <img src="{{ member.photo.url }}" class="sf-avatar-sm" alt="{{ member.name }}">
+                                {% else %}
+                                    <img src="{% static 'images/staff-placeholder.svg' %}" class="sf-avatar-sm" alt="{{ member.name }}">
+                                {% endif %}
+                                <span class="fw-semibold">{{ member.name }}</span>
+                            </div>
+                        </td>
+                        <td>{{ member.role }}</td>
+                        <td>{{ member.experience_years }} yrs</td>
+                        <td class="text-muted">{{ member.specializations|truncatechars:45 }}</td>
+                        <td>
+                            {% if member.is_active %}
+                                <span class="badge bg-success-subtle text-success rounded-pill">Active</span>
+                            {% else %}
+                                <span class="badge bg-secondary-subtle text-secondary rounded-pill">Inactive</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-end text-nowrap">
+                            <a href="{% url 'dashboard:staff_edit' member.pk %}" class="btn btn-outline-dark btn-sm rounded-pill px-3">Edit</a>
+                            <form method="post" action="{% url 'dashboard:staff_toggle' member.pk %}" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+                                    {% if member.is_active %}Deactivate{% else %}Activate{% endif %}
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-5">No staff members added yet.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

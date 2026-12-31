@@ -1,0 +1,113 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}Overview — {{ salon.NAME }} Dashboard{% endblock %}
+
+{% block dashboard_content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <span class="sf-eyebrow">Management Overview</span>
+        <h1 class="h2 sf-serif mb-0">Welcome back, {{ user.first_name|default:user.username }}</h1>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{% url 'dashboard:service_create' %}" class="btn btn-outline-dark btn-sm rounded-pill px-3"><i class="bi bi-plus-lg me-1"></i>Add Service</a>
+        <a href="{% url 'dashboard:staff_create' %}" class="btn btn-sf-primary btn-sm rounded-pill px-3"><i class="bi bi-plus-lg me-1"></i>Add Staff</a>
+    </div>
+</div>
+
+<!-- KPI Grid -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3">
+        <div class="sf-panel p-3 p-lg-4 shadow-sm h-100">
+            <div class="small text-muted mb-1">Pending Requests</div>
+            <div class="h2 sf-serif mb-0">{{ pending_appointments }}</div>
+            <div class="small text-sf-gold mt-1">{{ total_appointments }} total bookings</div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="sf-panel p-3 p-lg-4 shadow-sm h-100">
+            <div class="small text-muted mb-1">Confirmed</div>
+            <div class="h2 sf-serif mb-0">{{ confirmed_appointments }}</div>
+            <div class="small text-success mt-1">Ready to serve</div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="sf-panel p-3 p-lg-4 shadow-sm h-100">
+            <div class="small text-muted mb-1">Active Services / Staff</div>
+            <div class="h2 sf-serif mb-0">{{ active_services }} / {{ active_staff }}</div>
+            <div class="small text-muted mt-1">{{ total_customers }} customer accounts</div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="sf-panel p-3 p-lg-4 shadow-sm h-100">
+            <div class="small text-muted mb-1">Unread Messages</div>
+            <div class="h2 sf-serif mb-0">{{ unread_messages }}</div>
+            <a href="{% url 'dashboard:messages' %}" class="small text-sf-gold text-decoration-none mt-1 d-inline-block">Review inbox</a>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Upcoming Appointments -->
+    <div class="col-xl-8">
+        <div class="sf-panel shadow-sm overflow-hidden h-100">
+            <div class="p-3 p-md-4 border-bottom d-flex justify-content-between align-items-center">
+                <h2 class="h5 sf-serif mb-0">Upcoming Appointments</h2>
+                <a href="{% url 'dashboard:appointments' %}" class="small text-sf-gold text-decoration-none">Manage all</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 small">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Client</th>
+                            <th>Service</th>
+                            <th>When</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appt in upcoming_appointments %}
+                            <tr>
+                                <td>
+                                    <div class="fw-semibold">{{ appt.full_name }}</div>
+                                    <div class="text-muted">{{ appt.reference_code }}</div>
+                                </td>
+                                <td>{{ appt.service.name }}</td>
+                                <td>{{ appt.preferred_date|date:"M d" }} &bull; {{ appt.preferred_time|time:"g:i A" }}</td>
+                                <td><span class="badge bg-{{ appt.status_badge_class }} rounded-pill">{{ appt.get_status_display }}</span></td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">No upcoming appointments yet.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Messages -->
+    <div class="col-xl-4">
+        <div class="sf-panel shadow-sm overflow-hidden h-100">
+            <div class="p-3 p-md-4 border-bottom d-flex justify-content-between align-items-center">
+                <h2 class="h5 sf-serif mb-0">Recent Messages</h2>
+                <a href="{% url 'dashboard:messages' %}" class="small text-sf-gold text-decoration-none">Inbox</a>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for msg in recent_messages %}
+                    <div class="list-group-item p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="fw-semibold small {% if not msg.is_read %}text-dark{% else %}text-muted{% endif %}">{{ msg.name }}</span>
+                            {% if not msg.is_read %}<span class="badge bg-warning text-dark rounded-pill">New</span>{% endif %}
+                        </div>
+                        <div class="small text-truncate">{{ msg.subject }}</div>
+                        <div class="small text-muted">{{ msg.created_at|date:"M d, g:i A" }}</div>
+                    </div>
+                {% empty %}
+                    <div class="p-4 text-center small text-muted">No contact inquiries yet.</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

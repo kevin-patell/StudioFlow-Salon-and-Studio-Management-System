@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Color and dimensional hair care illustration">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2e4d5"/>
+      <stop offset="100%" stop-color="#d7b999"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <circle cx="250" cy="180" r="110" fill="#b68d5e" fill-opacity="0.32"/>
+  <circle cx="400" cy="240" r="130" fill="#8b6642" fill-opacity="0.22"/>
+  <circle cx="550" cy="190" r="105" fill="#fff7ec" fill-opacity="0.55"/>
+  <!-- Color swatch brush motif -->
+  <path d="M270 300C340 160 470 160 530 300" fill="none" stroke="#1c1917" stroke-width="5" stroke-linecap="round"/>
+  <path d="M310 305C365 200 445 200 490 305" fill="none" stroke="#b68d5e" stroke-width="8" stroke-linecap="round"/>
+  <path d="M350 308C385 245 420 245 450 308" fill="none" stroke="#fff9f0" stroke-width="6" stroke-linecap="round"/>
+  <text x="400" y="425" text-anchor="middle" font-family="Georgia, serif" font-size="22" letter-spacing="4" fill="#4f4033">COLOR &amp; GLOSS</text>
+</svg>

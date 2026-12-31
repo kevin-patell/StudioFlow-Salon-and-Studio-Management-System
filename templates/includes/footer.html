@@ -1,0 +1,76 @@
+<footer class="sf-footer mt-auto">
+    <div class="container py-5">
+        <div class="row g-4 g-lg-5">
+            <div class="col-lg-4">
+                <a class="d-inline-flex align-items-center gap-2 text-decoration-none text-white mb-3" href="{% url 'core:home' %}">
+                    <span class="sf-brand-mark sf-brand-mark-light" aria-hidden="true">
+                        <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="1" y="1" width="30" height="30" rx="8" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M9 21C11.5 14 14.5 10.5 16 10.5C17.5 10.5 20.5 14 23 21" stroke="#B68D5E" stroke-width="1.8" stroke-linecap="round"/>
+                            <path d="M12.5 18.5C14.5 17 17.5 17 19.5 18.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <span class="sf-brand-text text-white">{{ salon.NAME }}</span>
+                </a>
+                <p class="sf-footer-muted mb-3">{{ salon.TAGLINE }}. Thoughtful hair, grooming, and restorative care in a calm, hygienic space.</p>
+                <div class="d-flex gap-2">
+                    <a href="{% url 'core:contact' %}" class="sf-social-btn" aria-label="Instagram placeholder">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+                    <a href="{% url 'core:contact' %}" class="sf-social-btn" aria-label="Facebook placeholder">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+                    <a href="{% url 'core:contact' %}" class="sf-social-btn" aria-label="Pinterest placeholder">
+                        <i class="bi bi-pinterest"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-2">
+                <h6 class="sf-footer-heading">Explore</h6>
+                <ul class="list-unstyled sf-footer-links mb-0">
+                    <li><a href="{% url 'core:home' %}">Home</a></li>
+                    <li><a href="{% url 'core:about' %}">About Us</a></li>
+                    <li><a href="{% url 'services:list' %}">Services</a></li>
+                    <li><a href="{% url 'staff:list' %}">Our Team</a></li>
+                    <li><a href="{% url 'core:contact' %}">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-lg-2">
+                <h6 class="sf-footer-heading">Appointments</h6>
+                <ul class="list-unstyled sf-footer-links mb-0">
+                    <li><a href="{% url 'appointments:create' %}">Book Appointment</a></li>
+                    {% if user.is_authenticated %}
+                        <li><a href="{% url 'appointments:my_list' %}">My Appointments</a></li>
+                        <li><a href="{% url 'customers:profile' %}">My Profile</a></li>
+                    {% else %}
+                        <li><a href="{% url 'accounts:login' %}">Member Login</a></li>
+                        <li><a href="{% url 'accounts:register' %}">Create Account</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+
+            <div class="col-lg-4">
+                <h6 class="sf-footer-heading">Visit &amp; Hours</h6>
+                <ul class="list-unstyled sf-footer-meta mb-3">
+                    <li><i class="bi bi-geo-alt me-2 text-sf-gold"></i>{{ salon.ADDRESS }}</li>
+                    <li><i class="bi bi-telephone me-2 text-sf-gold"></i><a href="tel:{{ salon.PHONE }}">{{ salon.PHONE }}</a></li>
+                    <li><i class="bi bi-envelope me-2 text-sf-gold"></i><a href="mailto:{{ salon.EMAIL }}">{{ salon.EMAIL }}</a></li>
+                </ul>
+                <div class="sf-hours-card">
+                    <div>{{ salon.HOURS_WEEKDAY }}</div>
+                    <div>{{ salon.HOURS_WEEKEND }}</div>
+                    <div class="opacity-75">{{ salon.HOURS_CLOSED }}</div>
+                </div>
+            </div>
+        </div>
+
+        <hr class="sf-footer-divider my-4">
+
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small sf-footer-muted">
+            <div>&copy; {% now "Y" %} {{ salon.NAME }}. All rights reserved.</div>
+            <div>Crafted with care for calm, modern salon management.</div>
+        </div>
+    </div>
+</footer>

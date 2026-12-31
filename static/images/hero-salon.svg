@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Modern luxury salon atmosphere">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2a221d"/>
+      <stop offset="50%" stop-color="#1c1917"/>
+      <stop offset="100%" stop-color="#3c2f25"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#d4ad7d" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="#b68d5e" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#1c1917" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="arch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e7d4ba" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#b68d5e" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <!-- Architectural salon arches & mirrors -->
+  <path d="M980 860V340C980 207 1087 100 1220 100C1353 100 1460 207 1460 340V860Z" fill="url(#arch)" stroke="#d4ad7d" stroke-opacity="0.32" stroke-width="2"/>
+  <path d="M1040 860V370C1040 270 1121 190 1220 190C1319 190 1400 270 1400 370V860Z" fill="none" stroke="#e8e0d5" stroke-opacity="0.18" stroke-width="1.5"/>
+  <path d="M620 860V420C620 326 696 250 790 250C884 250 960 326 960 420V860Z" fill="url(#arch)" stroke="#d4ad7d" stroke-opacity="0.18" stroke-width="1.5"/>
+  <!-- Ambient brass pendant lights -->
+  <line x1="1150" y1="0" x2="1150" y2="210" stroke="#d4ad7d" stroke-opacity="0.45" stroke-width="2"/>
+  <circle cx="1150" cy="222" r="18" fill="#f3dfc4" fill-opacity="0.8"/>
+  <circle cx="1150" cy="222" r="65" fill="#e4c49c" fill-opacity="0.12"/>
+  <line x1="1295" y1="0" x2="1295" y2="270" stroke="#d4ad7d" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="1295" cy="282" r="14" fill="#f3dfc4" fill-opacity="0.65"/>
+  <!-- Abstract organic curves representing hair flow -->
+  <path d="M0 730C280 620 520 790 820 680C1120 570 1340 690 1600 580" fill="none" stroke="#b68d5e" stroke-opacity="0.24" stroke-width="2.5"/>
+  <path d="M0 780C320 690 610 840 940 725C1240 620 1420 730 1600 660" fill="none" stroke="#e8e0d5" stroke-opacity="0.12" stroke-width="1.5"/>
+  <!-- Minimal salon styling silhouette bar -->
+  <rect x="1080" y="690" width="280" height="10" rx="5" fill="#d4ad7d" fill-opacity="0.28"/>
+  <rect x="1165" y="700" width="110" height="160" rx="18" fill="#1c1917" stroke="#d4ad7d" stroke-opacity="0.25" stroke-width="1.5"/>
+</svg>

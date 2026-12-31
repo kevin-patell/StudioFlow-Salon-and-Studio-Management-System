@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Services — {{ salon.NAME }}{% endblock %}
+
+{% block content %}
+<section class="sf-page-header">
+    <div class="container">
+        <span class="sf-eyebrow">Service Menu</span>
+        <h1 class="display-5 sf-serif mb-2">Salon Services &amp; Pricing</h1>
+        <p class="text-muted mb-0 col-lg-7">Browse our full menu by category, explore service details, and request an appointment directly online.</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <!-- Category Filters & Search -->
+        <div class="sf-filter-bar mb-5 p-3 p-md-4 shadow-sm">
+            <div class="row g-3 align-items-center">
+                <div class="col-lg-8">
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="{% url 'services:list' %}" class="btn btn-sm rounded-pill {% if not active_category %}btn-sf-primary{% else %}btn-outline-dark{% endif %}">
+                            All Categories
+                        </a>
+                        {% for cat in categories %}
+                            <a href="{% url 'services:list' %}?category={{ cat.slug }}{% if search_query %}&amp;q={{ search_query|urlencode }}{% endif %}"
+                               class="btn btn-sm rounded-pill {% if active_category and active_category.pk == cat.pk %}btn-sf-primary{% else %}btn-outline-dark{% endif %}">
+                                {{ cat.name }}
+                            </a>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <form method="get" action="{% url 'services:list' %}" class="d-flex gap-2">
+                        {% if active_category %}
+                            <input type="hidden" name="category" value="{{ active_category.slug }}">
+                        {% endif %}
+                        <label for="service-search" class="visually-hidden">Search services</label>
+                        <input id="service-search" type="search" name="q" value="{{ search_query }}" class="form-control form-control-sm rounded-pill px-3" placeholder="Search services...">
+                        <button type="submit" class="btn btn-dark btn-sm rounded-pill px-3" aria-label="Search">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        {% if grouped_services %}
+            {% for category, cat_services in grouped_services %}
+                <div class="mb-5">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end border-bottom pb-2 mb-4">
+                        <div>
+                            <h2 class="h2 sf-serif mb-1">{{ category.name }}</h2>
+                            {% if category.description %}
+                                <p class="text-muted small mb-0">{{ category.description }}</p>
+                            {% endif %}
+                        </div>
+                        <span class="small text-muted">{{ cat_services|length }} service{{ cat_services|length|pluralize }}</span>
+                    </div>
+
+                    <div class="row g-4">
+                        {% for service in cat_services %}
+                            <div class="col-md-6 col-lg-4">
+                                <article class="card sf-card h-100 border-0 shadow-sm">
+                                    <div class="sf-card-img-wrap">
+                                        {% if service.image %}
+                                            <img src="{{ service.image.url }}" class="card-img-top sf-card-img" alt="{{ service.name }}">
+                                        {% elif service.fallback_image %}
+                                            <img src="{% static service.fallback_image %}" class="card-img-top sf-card-img" alt="{{ service.name }}">
+                                        {% else %}
+                                            <img src="{% static 'images/service-hair.svg' %}" class="card-img-top sf-card-img" alt="{{ service.name }}">
+                                        {% endif %}
+                                        {% if service.is_popular %}
+                                            <span class="sf-category-pill sf-pill-gold">Popular</span>
+                                        {% endif %}
+                                    </div>
+                                    <div class="card-body d-flex flex-column p-4">
+                                        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                            <h3 class="h5 sf-serif mb-0">
+                                                <a href="{{ service.get_absolute_url }}" class="text-dark text-decoration-none">{{ service.name }}</a>
+                                            </h3>
+                                            <span class="sf-price-tag">${{ service.price|floatformat:2 }}</span>
+                                        </div>
+                                        <p class="text-muted small mb-3 flex-grow-1">{{ service.short_description|truncatechars:125 }}</p>
+                                        <div class="small text-muted mb-3">
+                                            <i class="bi bi-clock me-1 text-sf-gold"></i>Estimated duration: {{ service.formatted_duration }}
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <a href="{{ service.get_absolute_url }}" class="btn btn-outline-dark btn-sm rounded-pill flex-grow-1">View Details</a>
+                                            <a href="{% url 'appointments:create' %}?service={{ service.slug }}" class="btn btn-sf-primary btn-sm rounded-pill flex-grow-1">Book This Service</a>
+                                        </div>
+                                    </div>
+                                </article>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="sf-empty-state text-center py-5">
+                <i class="bi bi-search fs-2 text-sf-gold mb-2 d-block"></i>
+                <h2 class="h4 sf-serif">No matching services found</h2>
+                <p class="text-muted small mb-3">Try clearing your search filter or exploring all salon categories.</p>
+                <a href="{% url 'services:list' %}" class="btn btn-outline-dark btn-sm rounded-pill px-4">Reset Filters</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

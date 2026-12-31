@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Our Team — {{ salon.NAME }}{% endblock %}
+
+{% block content %}
+<section class="sf-page-header">
+    <div class="container">
+        <span class="sf-eyebrow">Meet Our Specialists</span>
+        <h1 class="display-5 sf-serif mb-2">Stylists, Barbers &amp; Wellness Team</h1>
+        <p class="text-muted mb-0 col-lg-7">Get to know the professionals behind {{ salon.NAME }}. Choose your preferred specialist and book directly online.</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        {% if staff_members %}
+            <div class="row g-4">
+                {% for member in staff_members %}
+                    <div class="col-md-6 col-lg-4">
+                        <article class="card sf-card sf-staff-card h-100 border-0 shadow-sm">
+                            <div class="sf-staff-img-wrap sf-staff-img-wrap-lg">
+                                {% if member.photo %}
+                                    <img src="{{ member.photo.url }}" class="sf-staff-img" alt="{{ member.name }}">
+                                {% else %}
+                                    <img src="{% static 'images/staff-placeholder.svg' %}" class="sf-staff-img" alt="{{ member.name }}">
+                                {% endif %}
+                            </div>
+                            <div class="card-body p-4 d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                                    <h2 class="h4 sf-serif mb-0">
+                                        <a href="{{ member.get_absolute_url }}" class="text-dark text-decoration-none">{{ member.name }}</a>
+                                    </h2>
+                                    <span class="badge rounded-pill sf-soft-badge">{{ member.experience_years }} yrs</span>
+                                </div>
+                                <p class="small text-sf-gold fw-semibold mb-2">{{ member.role }}</p>
+                                {% if member.experience_summary %}
+                                    <p class="small text-dark fw-medium mb-2">{{ member.experience_summary }}</p>
+                                {% endif %}
+                                <p class="small text-muted mb-3 flex-grow-1">{{ member.bio|truncatechars:140 }}</p>
+
+                                {% if member.specialization_list %}
+                                    <div class="d-flex flex-wrap gap-1 mb-3">
+                                        {% for skill in member.specialization_list %}
+                                            <span class="badge rounded-pill sf-skill-chip">{{ skill }}</span>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+
+                                <div class="d-flex gap-2 mt-auto">
+                                    <a href="{{ member.get_absolute_url }}" class="btn btn-outline-dark btn-sm rounded-pill flex-grow-1">View Profile</a>
+                                    <a href="{% url 'appointments:create' %}?staff={{ member.slug }}" class="btn btn-sf-primary btn-sm rounded-pill flex-grow-1">Book Appointment</a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="sf-empty-state text-center py-5">
+                <i class="bi bi-people fs-2 text-sf-gold mb-2 d-block"></i>
+                <h2 class="h4 sf-serif">No staff profiles available yet</h2>
+                <p class="text-muted small mb-3">Add staff members with uploaded photographs via the StudioFlow Dashboard or Django Admin.</p>
+                <a href="{% url 'appointments:create' %}" class="btn btn-sf-primary btn-sm rounded-pill px-4">Request Appointment</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

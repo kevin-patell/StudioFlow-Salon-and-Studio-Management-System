@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Scalp and spa wellness ritual illustration">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#edf0ea"/>
+      <stop offset="100%" stop-color="#d5ddd0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <!-- Calm botanical lotus / leaf arcs -->
+  <g transform="translate(400,245)" fill="none" stroke-linecap="round">
+    <path d="M0 75C-50 30 -55 -40 0 -95C55 -40 50 30 0 75Z" fill="#7c9674" fill-opacity="0.28" stroke="#4f6648" stroke-width="3"/>
+    <path d="M-12 72C-90 55 -130 -5 -105 -58C-55 -30 -25 18 -12 72Z" fill="#7c9674" fill-opacity="0.18" stroke="#4f6648" stroke-width="2.5"/>
+    <path d="M12 72C90 55 130 -5 105 -58C55 -30 25 18 12 72Z" fill="#7c9674" fill-opacity="0.18" stroke="#4f6648" stroke-width="2.5"/>
+    <circle cx="0" cy="-12" r="10" fill="#b68d5e"/>
+  </g>
+  <text x="400" y="425" text-anchor="middle" font-family="Georgia, serif" font-size="22" letter-spacing="4" fill="#3f5139">SCALP &amp; SPA RITUALS</text>
+</svg>

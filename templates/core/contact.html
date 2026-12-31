@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us — {{ salon.NAME }}{% endblock %}
+
+{% block content %}
+<section class="sf-page-header">
+    <div class="container">
+        <span class="sf-eyebrow">Get in Touch</span>
+        <h1 class="display-5 sf-serif mb-2">Contact {{ salon.NAME }}</h1>
+        <p class="text-muted mb-0 col-lg-7">Questions about services, group visits, or scheduling? Send us a message and our team will get back to you.</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4 g-lg-5">
+            <!-- Studio Info -->
+            <div class="col-lg-5">
+                <div class="sf-panel p-4 p-lg-5 h-100 shadow-sm">
+                    <h2 class="h3 sf-serif mb-4">Studio Details</h2>
+
+                    <div class="d-flex gap-3 mb-4">
+                        <span class="sf-icon-badge flex-shrink-0"><i class="bi bi-geo-alt"></i></span>
+                        <div>
+                            <div class="fw-semibold small text-uppercase text-muted mb-1">Address</div>
+                            <div>{{ salon.ADDRESS }}</div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-3 mb-4">
+                        <span class="sf-icon-badge flex-shrink-0"><i class="bi bi-telephone"></i></span>
+                        <div>
+                            <div class="fw-semibold small text-uppercase text-muted mb-1">Phone</div>
+                            <a href="tel:{{ salon.PHONE }}" class="text-dark text-decoration-none">{{ salon.PHONE }}</a>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-3 mb-4">
+                        <span class="sf-icon-badge flex-shrink-0"><i class="bi bi-envelope"></i></span>
+                        <div>
+                            <div class="fw-semibold small text-uppercase text-muted mb-1">Email</div>
+                            <a href="mailto:{{ salon.EMAIL }}" class="text-dark text-decoration-none">{{ salon.EMAIL }}</a>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-3 mb-4">
+                        <span class="sf-icon-badge flex-shrink-0"><i class="bi bi-clock"></i></span>
+                        <div>
+                            <div class="fw-semibold small text-uppercase text-muted mb-1">Opening Hours</div>
+                            <div>{{ salon.HOURS_WEEKDAY }}</div>
+                            <div>{{ salon.HOURS_WEEKEND }}</div>
+                            <div class="text-muted">{{ salon.HOURS_CLOSED }}</div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+                    <p class="small text-muted mb-3">Looking to reserve a time slot directly?</p>
+                    <a href="{% url 'appointments:create' %}" class="btn btn-sf-primary rounded-pill px-4 w-100">
+                        <i class="bi bi-calendar2-check me-2"></i>Book Appointment
+                    </a>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="col-lg-7">
+                <div class="sf-panel p-4 p-lg-5 shadow-sm">
+                    <h2 class="h3 sf-serif mb-2">Send a Message</h2>
+                    <p class="text-muted small mb-4">All fields are required. Your inquiry is stored securely in our salon system.</p>
+
+                    <form method="post" novalidate class="sf-validated-form">
+                        {% csrf_token %}
+
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger" role="alert">
+                                {{ form.non_field_errors }}
+                            </div>
+                        {% endif %}
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="{{ form.name.id_for_label }}" class="form-label fw-medium">Full Name</label>
+                                {{ form.name }}
+                                {% if form.name.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.name.errors|join:", " }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="{{ form.email.id_for_label }}" class="form-label fw-medium">Email Address</label>
+                                {{ form.email }}
+                                {% if form.email.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.email.errors|join:", " }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-12">
+                                <label for="{{ form.subject.id_for_label }}" class="form-label fw-medium">Subject</label>
+                                {{ form.subject }}
+                                {% if form.subject.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.subject.errors|join:", " }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-12">
+                                <label for="{{ form.message.id_for_label }}" class="form-label fw-medium">Message</label>
+                                {{ form.message }}
+                                {% if form.message.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.message.errors|join:", " }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-12 pt-2">
+                                <button type="submit" class="btn btn-sf-primary btn-lg rounded-pill px-5">
+                                    <i class="bi bi-send me-2"></i>Send Message
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Configurable Map Section -->
+        <div class="mt-5">
+            <div class="sf-map-card shadow-sm overflow-hidden">
+                {% if salon.MAP_EMBED_URL %}
+                    <iframe
+                        src="{{ salon.MAP_EMBED_URL }}"
+                        width="100%"
+                        height="340"
+                        style="border:0; display:block;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="{{ salon.NAME }} Location Map">
+                    </iframe>
+                {% else %}
+                    <div class="sf-map-placeholder text-center p-5">
+                        <span class="sf-icon-badge sf-icon-badge-lg mx-auto mb-3"><i class="bi bi-map"></i></span>
+                        <h3 class="h4 sf-serif mb-2">Find Our Studio</h3>
+                        <p class="text-muted mb-2">{{ salon.ADDRESS }}</p>
+                        <p class="small text-muted mb-0">
+                            Map embed placeholder: set <code>SALON_MAP_EMBED_URL</code> in your <code>.env</code> file to display an interactive Google Map.
+                        </p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

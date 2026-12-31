@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Access Restricted — {{ salon.NAME }}{% endblock %}
+
+{% block content %}
+<section class="py-5 my-4">
+    <div class="container text-center">
+        <div class="mx-auto" style="max-width: 520px;">
+            <span class="sf-eyebrow">Error 403</span>
+            <h1 class="display-5 sf-serif mb-3">Access Restricted</h1>
+            <p class="text-muted mb-4">You do not have permission to view this page. If you are a salon manager, please sign in with an authorized staff account.</p>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+                <a href="{% url 'core:home' %}" class="btn btn-sf-primary rounded-pill px-4">Return Home</a>
+                <a href="{% url 'accounts:login' %}" class="btn btn-outline-dark rounded-pill px-4">Sign In</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

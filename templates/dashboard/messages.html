@@ -1,0 +1,47 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}Messages — {{ salon.NAME }} Dashboard{% endblock %}
+
+{% block dashboard_content %}
+<div class="mb-4">
+    <span class="sf-eyebrow">Contact Inbox</span>
+    <h1 class="h2 sf-serif mb-0">Customer Inquiries</h1>
+</div>
+
+<div class="d-flex flex-column gap-3">
+    {% for msg in contact_messages %}
+        <div class="sf-panel p-4 shadow-sm {% if not msg.is_read %}border-start border-4 border-warning{% endif %}">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start gap-2 mb-2">
+                <div>
+                    <h2 class="h5 sf-serif mb-1">
+                        {{ msg.subject }}
+                        {% if not msg.is_read %}<span class="badge bg-warning text-dark rounded-pill ms-2">Unread</span>{% endif %}
+                    </h2>
+                    <div class="small text-muted">
+                        <strong>{{ msg.name }}</strong> &lt;<a href="mailto:{{ msg.email }}" class="text-decoration-none">{{ msg.email }}</a>&gt; &bull; {{ msg.created_at|date:"M d, Y — g:i A" }}
+                    </div>
+                </div>
+                <div class="d-flex gap-2">
+                    <form method="post" action="{% url 'dashboard:message_toggle' msg.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-dark btn-sm rounded-pill px-3">
+                            {% if msg.is_read %}Mark Unread{% else %}Mark Read{% endif %}
+                        </button>
+                    </form>
+                    <form method="post" action="{% url 'dashboard:message_delete' msg.pk %}" data-confirm="Delete this message from {{ msg.name }}?">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3">Delete</button>
+                    </form>
+                </div>
+            </div>
+            <p class="mb-0 text-dark">{{ msg.message|linebreaksbr }}</p>
+        </div>
+    {% empty %}
+        <div class="sf-empty-state text-center py-5">
+            <i class="bi bi-envelope-open fs-2 text-sf-gold mb-2 d-block"></i>
+            <h2 class="h5 sf-serif">Inbox is clear</h2>
+            <p class="small text-muted mb-0">Submitted Contact page messages will appear here.</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
